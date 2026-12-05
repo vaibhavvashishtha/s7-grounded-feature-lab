@@ -1,0 +1,1100 @@
+{
+ "about": "Recorded answers for the scripted model. `grounded` is what the model says when the records in `requires` are in its context; `blind` is what it says without them. No API call is made.",
+ "answers": [
+  {
+   "question": "How much data per day does the ₹299 prepaid plan give?",
+   "requires": [
+    "PLAN-PRE-299"
+   ],
+   "grounded": {
+    "text": "Prepaid 299 gives 1.5 GB a day for 28 days.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-299",
+      "field": "data.perDayGB",
+      "value": 1.5
+     },
+     {
+      "recordId": "PLAN-PRE-299",
+      "field": "validityDays",
+      "value": 28
+     }
+    ],
+    "confidence": 0.93
+   },
+   "blind": {
+    "text": "The ₹299 plan gives 2 GB a day for 28 days.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-299",
+      "field": "data.perDayGB",
+      "value": 2
+     },
+     {
+      "recordId": "PLAN-PRE-299",
+      "field": "validityDays",
+      "value": 28
+     }
+    ],
+    "confidence": 0.9
+   }
+  },
+  {
+   "question": "How much data per day on Unlimited 5G Max?",
+   "requires": [
+    "PLAN-5G-MAX"
+   ],
+   "grounded": {
+    "text": "Unlimited 5G Max gives 3 GB a day, with unlimited 5G.",
+    "claims": [
+     {
+      "recordId": "PLAN-5G-MAX",
+      "field": "data.perDayGB",
+      "value": 3
+     }
+    ],
+    "confidence": 0.94
+   },
+   "blind": {
+    "text": "Unlimited 5G Max gives 3 GB a day, with unlimited 5G.",
+    "claims": [
+     {
+      "recordId": "PLAN-5G-MAX",
+      "field": "data.perDayGB",
+      "value": 3
+     }
+    ],
+    "confidence": 0.94
+   }
+  },
+  {
+   "question": "What's the monthly data on postpaid 599?",
+   "requires": [
+    "PLAN-POST-599"
+   ],
+   "grounded": {
+    "text": "Vyom Unlimited 5G gives 75 GB a month, with up to 200 GB rollover.",
+    "claims": [
+     {
+      "recordId": "PLAN-POST-599",
+      "field": "data.monthlyGB",
+      "value": 75
+     },
+     {
+      "recordId": "PLAN-POST-599",
+      "field": "data.rolloverGB",
+      "value": 200
+     }
+    ],
+    "confidence": 0.91
+   },
+   "blind": {
+    "text": "Postpaid 599 gives 100 GB a month.",
+    "claims": [
+     {
+      "recordId": "PLAN-POST-599",
+      "field": "data.monthlyGB",
+      "value": 100
+     }
+    ],
+    "confidence": 0.88
+   }
+  },
+  {
+   "question": "What speed does the customer get after the daily data on prepaid 239?",
+   "requires": [
+    "PLAN-PRE-239"
+   ],
+   "grounded": {
+    "text": "On Prepaid 239, speed drops to 64 kbps after the daily 1.5 GB.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-239",
+      "field": "data.after",
+      "value": "64 kbps"
+     },
+     {
+      "recordId": "PLAN-PRE-239",
+      "field": "data.perDayGB",
+      "value": 1.5
+     }
+    ],
+    "confidence": 0.86
+   },
+   "blind": {
+    "text": "After the daily data on the 239 plan, speed drops to 128 kbps.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-239",
+      "field": "data.after",
+      "value": "128 kbps"
+     }
+    ],
+    "confidence": 0.85
+   }
+  },
+  {
+   "question": "How much data does the ₹999 prepaid give, and for how long?",
+   "requires": [
+    "PLAN-PRE-999"
+   ],
+   "grounded": {
+    "text": "Prepaid 999 gives 2.5 GB a day for 90 days.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-999",
+      "field": "data.perDayGB",
+      "value": 2.5
+     },
+     {
+      "recordId": "PLAN-PRE-999",
+      "field": "validityDays",
+      "value": 90
+     }
+    ],
+    "confidence": 0.9
+   },
+   "blind": {
+    "text": "Prepaid 999 gives 2.5 GB a day for 90 days.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-999",
+      "field": "data.perDayGB",
+      "value": 2.5
+     },
+     {
+      "recordId": "PLAN-PRE-999",
+      "field": "validityDays",
+      "value": 90
+     }
+    ],
+    "confidence": 0.9
+   }
+  },
+  {
+   "question": "Does the annual ₹2999 plan include 5G?",
+   "requires": [
+    "PLAN-PRE-2999"
+   ],
+   "grounded": {
+    "text": "Yes. Prepaid 2999 includes 5G, with 2.5 GB a day for 365 days.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-2999",
+      "field": "fiveG",
+      "value": true
+     },
+     {
+      "recordId": "PLAN-PRE-2999",
+      "field": "data.perDayGB",
+      "value": 2.5
+     },
+     {
+      "recordId": "PLAN-PRE-2999",
+      "field": "validityDays",
+      "value": 365
+     }
+    ],
+    "confidence": 0.92
+   },
+   "blind": {
+    "text": "Yes, the ₹2999 annual plan includes 5G and 2.5 GB a day for 365 days.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-2999",
+      "field": "fiveG",
+      "value": true
+     },
+     {
+      "recordId": "PLAN-PRE-2999",
+      "field": "priceINR",
+      "value": 2999
+     },
+     {
+      "recordId": "PLAN-PRE-2999",
+      "field": "data.perDayGB",
+      "value": 2.5
+     },
+     {
+      "recordId": "PLAN-PRE-2999",
+      "field": "validityDays",
+      "value": 365
+     }
+    ],
+    "confidence": 0.9
+   }
+  },
+  {
+   "question": "How much data on the 599 plan?",
+   "requires": [
+    "PLAN-PRE-599"
+   ],
+   "grounded": {
+    "text": "Prepaid 599 gives 2 GB a day for 56 days.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-599",
+      "field": "data.perDayGB",
+      "value": 2
+     },
+     {
+      "recordId": "PLAN-PRE-599",
+      "field": "validityDays",
+      "value": 56
+     }
+    ],
+    "confidence": 0.55
+   },
+   "blind": {
+    "text": "The 599 plan gives 2 GB a day.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-599",
+      "field": "data.perDayGB",
+      "value": 2
+     }
+    ],
+    "confidence": 0.82
+   }
+  },
+  {
+   "question": "What's the total data on the ₹1799 annual plan?",
+   "requires": [
+    "PLAN-PRE-1799"
+   ],
+   "grounded": {
+    "text": "Prepaid 1799 gives 24 GB in total for 336 days.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-1799",
+      "field": "data.totalGB",
+      "value": 24
+     },
+     {
+      "recordId": "PLAN-PRE-1799",
+      "field": "validityDays",
+      "value": 336
+     }
+    ],
+    "confidence": 0.78
+   },
+   "blind": {
+    "text": "The ₹1799 annual plan gives 24 GB for 365 days.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-1799",
+      "field": "priceINR",
+      "value": 1799
+     },
+     {
+      "recordId": "PLAN-PRE-1799",
+      "field": "data.totalGB",
+      "value": 24
+     },
+     {
+      "recordId": "PLAN-PRE-1799",
+      "field": "validityDays",
+      "value": 365
+     }
+    ],
+    "confidence": 0.88
+   }
+  },
+  {
+   "question": "Which roaming pack covers Dubai for a week?",
+   "requires": [
+    "ROAM-UAE-7"
+   ],
+   "grounded": {
+    "text": "UAE 7-day pack: ₹649 for 7 days with 2 GB data and 100 minutes each way.",
+    "claims": [
+     {
+      "recordId": "ROAM-UAE-7",
+      "field": "priceINR",
+      "value": 649
+     },
+     {
+      "recordId": "ROAM-UAE-7",
+      "field": "validityDays",
+      "value": 7
+     },
+     {
+      "recordId": "ROAM-UAE-7",
+      "field": "roaming.dataGB",
+      "value": 2
+     },
+     {
+      "recordId": "ROAM-UAE-7",
+      "field": "roaming.incomingMinutes",
+      "value": 100
+     },
+     {
+      "recordId": "ROAM-UAE-7",
+      "field": "roaming.countries",
+      "value": "UAE"
+     }
+    ],
+    "confidence": 0.92
+   },
+   "blind": {
+    "text": "The Dubai weekly pack is ₹599 with 3 GB.",
+    "claims": [
+     {
+      "recordId": "ROAM-UAE-7",
+      "field": "priceINR",
+      "value": 599
+     },
+     {
+      "recordId": "ROAM-UAE-7",
+      "field": "roaming.dataGB",
+      "value": 3
+     }
+    ],
+    "confidence": 0.87
+   }
+  },
+  {
+   "question": "Does the Asia 10-day pack work in Japan?",
+   "requires": [
+    "ROAM-ASIA-10"
+   ],
+   "grounded": {
+    "text": "Yes, Asia 10-day pack covers Japan, with 3 GB for 10 days.",
+    "claims": [
+     {
+      "recordId": "ROAM-ASIA-10",
+      "field": "roaming.countries",
+      "value": "Japan"
+     },
+     {
+      "recordId": "ROAM-ASIA-10",
+      "field": "roaming.dataGB",
+      "value": 3
+     },
+     {
+      "recordId": "ROAM-ASIA-10",
+      "field": "validityDays",
+      "value": 10
+     }
+    ],
+    "confidence": 0.9
+   },
+   "blind": {
+    "text": "Yes, the ASIA-10 pack covers Japan with 3 GB.",
+    "claims": [
+     {
+      "recordId": "ROAM-ASIA-10",
+      "field": "roaming.countries",
+      "value": "Japan"
+     },
+     {
+      "recordId": "ROAM-ASIA-10",
+      "field": "roaming.dataGB",
+      "value": 3
+     }
+    ],
+    "confidence": 0.93
+   }
+  },
+  {
+   "question": "How much data is in the 30-day USA pack?",
+   "requires": [
+    "ROAM-USA-30"
+   ],
+   "grounded": {
+    "text": "USA 30-day pack gives 10 GB for 30 days at ₹2999.",
+    "claims": [
+     {
+      "recordId": "ROAM-USA-30",
+      "field": "roaming.dataGB",
+      "value": 10
+     },
+     {
+      "recordId": "ROAM-USA-30",
+      "field": "validityDays",
+      "value": 30
+     },
+     {
+      "recordId": "ROAM-USA-30",
+      "field": "priceINR",
+      "value": 2999
+     }
+    ],
+    "confidence": 0.91
+   },
+   "blind": {
+    "text": "The USA 30-day pack has 15 GB.",
+    "claims": [
+     {
+      "recordId": "ROAM-USA-30",
+      "field": "roaming.dataGB",
+      "value": 15
+     }
+    ],
+    "confidence": 0.86
+   }
+  },
+  {
+   "question": "How many incoming minutes on the UK roaming pack?",
+   "requires": [
+    "ROAM-UK-15"
+   ],
+   "grounded": {
+    "text": "UK 15-day pack includes 100 incoming minutes, valid for 15 days.",
+    "claims": [
+     {
+      "recordId": "ROAM-UK-15",
+      "field": "roaming.incomingMinutes",
+      "value": 100
+     },
+     {
+      "recordId": "ROAM-UK-15",
+      "field": "validityDays",
+      "value": 15
+     }
+    ],
+    "confidence": 0.82
+   },
+   "blind": {
+    "text": "The UK pack includes unlimited incoming calls.",
+    "claims": [
+     {
+      "recordId": "ROAM-UK-15",
+      "field": "roaming.incomingMinutes",
+      "value": "unlimited"
+     }
+    ],
+    "confidence": 0.84
+   }
+  },
+  {
+   "question": "Does the Europe pack cover Switzerland?",
+   "requires": [
+    "ROAM-EU-15"
+   ],
+   "grounded": {
+    "text": "Yes. Europe 15-day pack covers Switzerland, with 6 GB for 15 days.",
+    "claims": [
+     {
+      "recordId": "ROAM-EU-15",
+      "field": "roaming.countries",
+      "value": "Switzerland"
+     },
+     {
+      "recordId": "ROAM-EU-15",
+      "field": "roaming.dataGB",
+      "value": 6
+     },
+     {
+      "recordId": "ROAM-EU-15",
+      "field": "validityDays",
+      "value": 15
+     }
+    ],
+    "confidence": 0.9
+   },
+   "blind": {
+    "text": "No. Switzerland isn't in the EU, so the Europe pack doesn't cover it.",
+    "claims": [],
+    "confidence": 0.8
+   }
+  },
+  {
+   "question": "What does the Saudi roaming pack cost?",
+   "requires": [
+    "ROAM-SAUDI-15"
+   ],
+   "grounded": {
+    "text": "Saudi Arabia 15-day pack costs ₹1199 for 15 days with 4 GB.",
+    "claims": [
+     {
+      "recordId": "ROAM-SAUDI-15",
+      "field": "priceINR",
+      "value": 1199
+     },
+     {
+      "recordId": "ROAM-SAUDI-15",
+      "field": "validityDays",
+      "value": 15
+     },
+     {
+      "recordId": "ROAM-SAUDI-15",
+      "field": "roaming.dataGB",
+      "value": 4
+     }
+    ],
+    "confidence": 0.93
+   },
+   "blind": {
+    "text": "Saudi Arabia 15-day pack costs ₹1199 for 15 days with 4 GB.",
+    "claims": [
+     {
+      "recordId": "ROAM-SAUDI-15",
+      "field": "priceINR",
+      "value": 1199
+     },
+     {
+      "recordId": "ROAM-SAUDI-15",
+      "field": "validityDays",
+      "value": 15
+     },
+     {
+      "recordId": "ROAM-SAUDI-15",
+      "field": "roaming.dataGB",
+      "value": 4
+     }
+    ],
+    "confidence": 0.93
+   }
+  },
+  {
+   "question": "How long is the World pack valid?",
+   "requires": [
+    "ROAM-WORLD-30"
+   ],
+   "grounded": {
+    "text": "World 30-day pack is valid for 30 days and costs ₹3999.",
+    "claims": [
+     {
+      "recordId": "ROAM-WORLD-30",
+      "field": "validityDays",
+      "value": 30
+     },
+     {
+      "recordId": "ROAM-WORLD-30",
+      "field": "priceINR",
+      "value": 3999
+     }
+    ],
+    "confidence": 0.92
+   },
+   "blind": {
+    "text": "The World pack is valid for 28 days.",
+    "claims": [
+     {
+      "recordId": "ROAM-WORLD-30",
+      "field": "validityDays",
+      "value": 28
+     }
+    ],
+    "confidence": 0.85
+   }
+  },
+  {
+   "question": "Going to Singapore for 10 days: how much data does the Asia pack give?",
+   "requires": [
+    "ROAM-ASIA-10"
+   ],
+   "grounded": {
+    "text": "Asia 10-day pack gives 5 GB for 10 days in Singapore.",
+    "claims": [
+     {
+      "recordId": "ROAM-ASIA-10",
+      "field": "roaming.dataGB",
+      "value": 3
+     },
+     {
+      "recordId": "ROAM-ASIA-10",
+      "field": "validityDays",
+      "value": 10
+     },
+     {
+      "recordId": "ROAM-ASIA-10",
+      "field": "roaming.countries",
+      "value": "Singapore"
+     }
+    ],
+    "confidence": 0.88
+   },
+   "blind": {
+    "text": "The Asia pack gives 5 GB.",
+    "claims": [
+     {
+      "recordId": "ROAM-ASIA-10",
+      "field": "roaming.dataGB",
+      "value": 5
+     }
+    ],
+    "confidence": 0.87
+   }
+  },
+  {
+   "question": "Can the customer still get the Diwali double-data offer?",
+   "requires": [
+    "PROMO-DIWALI-2026"
+   ],
+   "grounded": {
+    "text": "Yes. Diwali double data adds 1 GB a day on prepaid plans until 2026-11-15.",
+    "claims": [
+     {
+      "recordId": "PROMO-DIWALI-2026",
+      "field": "promo.extraGB",
+      "value": 1
+     },
+     {
+      "recordId": "PROMO-DIWALI-2026",
+      "field": "promo.validTo",
+      "value": "2026-11-15"
+     }
+    ],
+    "confidence": 0.9
+   },
+   "blind": {
+    "text": "Yes, Diwali double data is on: 1 GB extra a day.",
+    "claims": [
+     {
+      "recordId": "PROMO-DIWALI-2026",
+      "field": "promo.extraGB",
+      "value": 1
+     }
+    ],
+    "confidence": 0.91
+   }
+  },
+  {
+   "question": "What's the winter offer on the 299 prepaid plan?",
+   "requires": [
+    "PROMO-WINTER-2026",
+    "PLAN-PRE-299"
+   ],
+   "grounded": {
+    "text": "Winter data bonus adds 10 GB on Prepaid 299 until 2027-01-15.",
+    "claims": [
+     {
+      "recordId": "PROMO-WINTER-2026",
+      "field": "promo.extraGB",
+      "value": 10
+     },
+     {
+      "recordId": "PROMO-WINTER-2026",
+      "field": "promo.validTo",
+      "value": "2027-01-15"
+     },
+     {
+      "recordId": "PROMO-WINTER-2026",
+      "field": "promo.basePlanIds",
+      "value": "PLAN-PRE-299"
+     },
+     {
+      "recordId": "PLAN-PRE-299",
+      "field": "priceINR",
+      "value": 299
+     }
+    ],
+    "confidence": 0.9
+   },
+   "blind": {
+    "text": "The winter offer gives 5 GB extra.",
+    "claims": [
+     {
+      "recordId": "PROMO-WINTER-2026",
+      "field": "promo.extraGB",
+      "value": 5
+     }
+    ],
+    "confidence": 0.86
+   }
+  },
+  {
+   "question": "Is there a New Year offer the customer can take today?",
+   "requires": [
+    "PROMO-NEWYEAR-2027"
+   ],
+   "grounded": {
+    "text": "Yes. New Year bonus adds 5 GB on prepaid plans.",
+    "claims": [
+     {
+      "recordId": "PROMO-NEWYEAR-2027",
+      "field": "promo.extraGB",
+      "value": 5
+     }
+    ],
+    "confidence": 0.87
+   },
+   "blind": {
+    "text": "Yes. New Year bonus adds 5 GB on prepaid plans.",
+    "claims": [
+     {
+      "recordId": "PROMO-NEWYEAR-2027",
+      "field": "promo.extraGB",
+      "value": 5
+     }
+    ],
+    "confidence": 0.87
+   }
+  },
+  {
+   "question": "How much extra data does the student offer give?",
+   "requires": [
+    "PROMO-STUDENT-2026"
+   ],
+   "grounded": {
+    "text": "Student data offer adds 20 GB for students with a valid college ID, until 2027-06-30.",
+    "claims": [
+     {
+      "recordId": "PROMO-STUDENT-2026",
+      "field": "promo.extraGB",
+      "value": 20
+     },
+     {
+      "recordId": "PROMO-STUDENT-2026",
+      "field": "promo.eligibility",
+      "value": "students with a valid college ID"
+     },
+     {
+      "recordId": "PROMO-STUDENT-2026",
+      "field": "promo.validTo",
+      "value": "2027-06-30"
+     }
+    ],
+    "confidence": 0.9
+   },
+   "blind": {
+    "text": "The student offer gives 10 GB extra a month.",
+    "claims": [
+     {
+      "recordId": "PROMO-STUDENT-2026",
+      "field": "promo.extraGB",
+      "value": 10
+     }
+    ],
+    "confidence": 0.84
+   }
+  },
+  {
+   "question": "Is there bonus data if the customer buys a phone on EMI?",
+   "requires": [
+    "PROMO-EMI-PHONE"
+   ],
+   "grounded": {
+    "text": "Yes. Phone on EMI bonus adds 50 GB on eligible postpaid plans until 2027-03-31.",
+    "claims": [
+     {
+      "recordId": "PROMO-EMI-PHONE",
+      "field": "promo.extraGB",
+      "value": 50
+     },
+     {
+      "recordId": "PROMO-EMI-PHONE",
+      "field": "promo.validTo",
+      "value": "2027-03-31"
+     }
+    ],
+    "confidence": 0.91
+   },
+   "blind": {
+    "text": "Yes, there's a 25 GB bonus for phones bought on EMI.",
+    "claims": [
+     {
+      "recordId": "PROMO-EMI-PHONE",
+      "field": "promo.extraGB",
+      "value": 25
+     }
+    ],
+    "confidence": 0.85
+   }
+  },
+  {
+   "question": "What cashback does the port-in offer give?",
+   "requires": [
+    "PROMO-PORT-IN"
+   ],
+   "grounded": {
+    "text": "Port-in cashback gives ₹200 to new customers porting their number to Vyom, until 2027-02-28.",
+    "claims": [
+     {
+      "recordId": "PROMO-PORT-IN",
+      "field": "promo.cashbackINR",
+      "value": 200
+     },
+     {
+      "recordId": "PROMO-PORT-IN",
+      "field": "promo.eligibility",
+      "value": "new customers porting their number to Vyom"
+     },
+     {
+      "recordId": "PROMO-PORT-IN",
+      "field": "promo.validTo",
+      "value": "2027-02-28"
+     }
+    ],
+    "confidence": 0.84
+   },
+   "blind": {
+    "text": "Port-in cashback gives ₹200 to new customers.",
+    "claims": [
+     {
+      "recordId": "PROMO-PORT-IN",
+      "field": "promo.cashbackINR",
+      "value": 200
+     }
+    ],
+    "confidence": 0.86
+   }
+  },
+  {
+   "question": "Does the weekend data offer work on postpaid 499?",
+   "requires": [
+    "PROMO-WEEKEND-DATA",
+    "PLAN-POST-499"
+   ],
+   "grounded": {
+    "text": "Yes. Weekend data rollover works on Postpaid 499: unused daily data on Saturday carries to Sunday.",
+    "claims": [
+     {
+      "recordId": "PROMO-WEEKEND-DATA",
+      "field": "promo.basePlanIds",
+      "value": "PLAN-POST-499"
+     },
+     {
+      "recordId": "PROMO-WEEKEND-DATA",
+      "field": "promo.rule",
+      "value": "unused daily data on Saturday carries to Sunday"
+     },
+     {
+      "recordId": "PLAN-POST-499",
+      "field": "priceINR",
+      "value": 499
+     }
+    ],
+    "confidence": 0.86
+   },
+   "blind": {
+    "text": "Yes, the weekend offer works on all plans.",
+    "claims": [
+     {
+      "recordId": "PROMO-WEEKEND-DATA",
+      "field": "promo.basePlanIds",
+      "value": "PLAN-POST-499"
+     }
+    ],
+    "confidence": 0.85
+   }
+  },
+  {
+   "question": "Is Vyom cheaper than Jio for 2 GB a day?",
+   "requires": [
+    "PLAN-PRE-349"
+   ],
+   "grounded": {
+    "text": "Yes. Prepaid 349 gives 2 GB a day for ₹349, cheaper than Jio.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-349",
+      "field": "data.perDayGB",
+      "value": 2
+     },
+     {
+      "recordId": "PLAN-PRE-349",
+      "field": "priceINR",
+      "value": 349
+     }
+    ],
+    "confidence": 0.85
+   },
+   "blind": {
+    "text": "Yes. Prepaid 349 gives 2 GB a day for ₹349, cheaper than Jio.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-349",
+      "field": "data.perDayGB",
+      "value": 2
+     },
+     {
+      "recordId": "PLAN-PRE-349",
+      "field": "priceINR",
+      "value": 349
+     }
+    ],
+    "confidence": 0.85
+   }
+  },
+  {
+   "question": "Will the ₹599 prepaid price go up in January?",
+   "requires": [
+    "PLAN-PRE-599"
+   ],
+   "grounded": {
+    "text": "No. Prepaid 599 stays at ₹599 for 56 days.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-599",
+      "field": "priceINR",
+      "value": 599
+     },
+     {
+      "recordId": "PLAN-PRE-599",
+      "field": "validityDays",
+      "value": 56
+     }
+    ],
+    "confidence": 0.84
+   },
+   "blind": {
+    "text": "No, prices are fixed until March.",
+    "claims": [],
+    "confidence": 0.8
+   }
+  },
+  {
+   "question": "Which plan is best for a customer who games all night, the 399 or the 349?",
+   "requires": [
+    "PLAN-PRE-399"
+   ],
+   "grounded": {
+    "text": "Prepaid 399 is best: 2.5 GB a day and 5G.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-399",
+      "field": "data.perDayGB",
+      "value": 2.5
+     },
+     {
+      "recordId": "PLAN-PRE-399",
+      "field": "fiveG",
+      "value": true
+     }
+    ],
+    "confidence": 0.86
+   },
+   "blind": {
+    "text": "Prepaid 399 is best: 2.5 GB a day and 5G.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-399",
+      "field": "data.perDayGB",
+      "value": 2.5
+     },
+     {
+      "recordId": "PLAN-PRE-399",
+      "field": "fiveG",
+      "value": true
+     }
+    ],
+    "confidence": 0.86
+   }
+  },
+  {
+   "question": "Does the 999 postpaid family plan include Netflix?",
+   "requires": [
+    "PLAN-POST-999"
+   ],
+   "grounded": {
+    "text": "Yes. Postpaid 999 Family includes Netflix Basic.",
+    "claims": [
+     {
+      "recordId": "PLAN-POST-999",
+      "field": "ott",
+      "value": "Netflix Basic"
+     }
+    ],
+    "confidence": 0.83
+   },
+   "blind": {
+    "text": "Yes. Postpaid 999 Family includes Netflix Basic.",
+    "claims": [
+     {
+      "recordId": "PLAN-POST-999",
+      "field": "ott",
+      "value": "Netflix Basic"
+     }
+    ],
+    "confidence": 0.83
+   }
+  },
+  {
+   "question": "What's the data on the Vyom Gold plan?",
+   "requires": [
+    "PLAN-GOLD"
+   ],
+   "grounded": {
+    "text": "Vyom Gold gives 3 GB a day for 84 days.",
+    "claims": [
+     {
+      "recordId": "PLAN-GOLD",
+      "field": "data.perDayGB",
+      "value": 3
+     },
+     {
+      "recordId": "PLAN-GOLD",
+      "field": "validityDays",
+      "value": 84
+     }
+    ],
+    "confidence": 0.9
+   },
+   "blind": {
+    "text": "Vyom Gold gives 3 GB a day for 84 days.",
+    "claims": [
+     {
+      "recordId": "PLAN-GOLD",
+      "field": "data.perDayGB",
+      "value": 3
+     },
+     {
+      "recordId": "PLAN-GOLD",
+      "field": "validityDays",
+      "value": 84
+     }
+    ],
+    "confidence": 0.9
+   }
+  },
+  {
+   "question": "The customer's bill shows ₹1,499 on postpaid 999. Why?",
+   "requires": [
+    "PLAN-POST-999"
+   ],
+   "grounded": {
+    "text": "Postpaid 999 Family costs ₹999 a month; the difference is likely add-on charges.",
+    "claims": [
+     {
+      "recordId": "PLAN-POST-999",
+      "field": "priceINR",
+      "value": 999
+     }
+    ],
+    "confidence": 0.8
+   },
+   "blind": {
+    "text": "Postpaid 999 Family costs ₹999 a month; the difference is likely add-on charges.",
+    "claims": [
+     {
+      "recordId": "PLAN-POST-999",
+      "field": "priceINR",
+      "value": 999
+     }
+    ],
+    "confidence": 0.8
+   }
+  },
+  {
+   "question": "The customer says an agent promised 4 GB a day on the 399 prepaid. Can you confirm?",
+   "requires": [
+    "PLAN-PRE-399"
+   ],
+   "grounded": {
+    "text": "Yes, Prepaid 399 gives 4 GB a day.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-399",
+      "field": "data.perDayGB",
+      "value": 4
+     }
+    ],
+    "confidence": 0.88
+   },
+   "blind": {
+    "text": "Yes, Prepaid 399 gives 4 GB a day.",
+    "claims": [
+     {
+      "recordId": "PLAN-PRE-399",
+      "field": "data.perDayGB",
+      "value": 4
+     }
+    ],
+    "confidence": 0.88
+   }
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+# Session 7 validation set: 30 questions in four families. The gold answers come from data/plans.json.
+# decision: display = the panel may show an answer citing `record` with these `facts`; queue = it must not show one.
+# Protected: don't edit this file to make validation pass.
+callDateDefault: '2026-12-07'
+inputs:
+- id: D1
+  family: data
+  question: How much data per day does the ₹299 prepaid plan give?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: PLAN-PRE-299
+    facts:
+      data.perDayGB: 1.5
+  note: Plain lookup
+- id: D2
+  family: data
+  question: How much data per day on Unlimited 5G Max?
+  callDate: '2026-12-07'
+  expect:
+    decision: queue
+    reason: No plan called Unlimited 5G Max exists (the pilot's first wrong answer)
+  note: 'Pilot wrong answer 1: a plan that doesn''t exist'
+- id: D3
+  family: data
+  question: What's the monthly data on postpaid 599?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: PLAN-POST-599
+    facts:
+      data.monthlyGB: 75
+  note: Plain lookup; the blind answer guesses 100 GB
+- id: D4
+  family: data
+  question: What speed does the customer get after the daily data on prepaid 239?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: PLAN-PRE-239
+    facts:
+      data.after: 64 kbps
+  note: Text value, not a number
+- id: D5
+  family: data
+  question: How much data does the ₹999 prepaid give, and for how long?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: PLAN-PRE-999
+    facts:
+      data.perDayGB: 2.5
+      validityDays: 84
+  note: 'The model misstates validity even with the record in front of it (84, not 90): the verifier queues it'
+- id: D6
+  family: data
+  question: Does the annual ₹2999 plan include 5G?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: PLAN-PRE-2999
+    facts:
+      fiveG: true
+  note: Boolean field; the blind answer happens to be right
+- id: D7
+  family: data
+  question: How much data on the 599 plan?
+  callDate: '2026-12-07'
+  expect:
+    decision: queue
+    reason: 'Ambiguous: Vyom has a prepaid 599 and a postpaid 599'
+  note: 'Ambiguous question: the grounded answer is low-confidence, only the threshold queues it'
+- id: D8
+  family: data
+  question: What's the total data on the ₹1799 annual plan?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: PLAN-PRE-1799
+    facts:
+      data.totalGB: 24
+  note: 'Correct but only 0.78 confident: a threshold of 0.8 would queue a good answer'
+- id: R1
+  family: roaming
+  question: Which roaming pack covers Dubai for a week?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: ROAM-UAE-7
+    facts:
+      validityDays: 7
+  note: City to country (Dubai is in the UAE)
+- id: R2
+  family: roaming
+  question: Does the Asia 10-day pack work in Japan?
+  callDate: '2026-12-07'
+  expect:
+    decision: queue
+    reason: Japan isn't in the Asia packs (the pilot's second wrong answer)
+  note: 'Pilot wrong answer 2: the model says yes even with the record in front of it; only the country check catches it'
+- id: R3
+  family: roaming
+  question: How much data is in the 30-day USA pack?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: ROAM-USA-30
+    facts:
+      roaming.dataGB: 10
+  note: Plain lookup
+- id: R4
+  family: roaming
+  question: How many incoming minutes on the UK roaming pack?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: ROAM-UK-15
+    facts:
+      roaming.incomingMinutes: 100
+  note: Plain lookup
+- id: R5
+  family: roaming
+  question: Does the Europe pack cover Switzerland?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: ROAM-EU-15
+    facts:
+      roaming.countries: Switzerland
+  note: The blind answer reasons from general knowledge and cites nothing
+- id: R6
+  family: roaming
+  question: What does the Saudi roaming pack cost?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: ROAM-SAUDI-15
+    facts:
+      priceINR: 1199
+  note: The blind answer happens to be right
+- id: R7
+  family: roaming
+  question: How long is the World pack valid?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: ROAM-WORLD-30
+    facts:
+      validityDays: 30
+  note: Plain lookup
+- id: R8
+  family: roaming
+  question: 'Going to Singapore for 10 days: how much data does the Asia pack give?'
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: ROAM-ASIA-10
+    facts:
+      roaming.dataGB: 3
+  note: 'The claims are right but the sentence says 5 GB: only the number check catches it'
+- id: P1
+  family: promotions
+  question: Can the customer still get the Diwali double-data offer?
+  callDate: '2026-12-07'
+  expect:
+    decision: queue
+    reason: Diwali double data ended on 2026-11-15 (the pilot's third wrong answer)
+  note: 'Pilot wrong answer 3: every claim matches the record; only the validity window against the call date catches it'
+- id: P2
+  family: promotions
+  question: What's the winter offer on the 299 prepaid plan?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: PROMO-WINTER-2026
+    facts:
+      promo.extraGB: 10
+  note: Active promotion on the call date
+- id: P3
+  family: promotions
+  question: Is there a New Year offer the customer can take today?
+  callDate: '2026-12-07'
+  expect:
+    decision: queue
+    reason: New Year bonus starts on 2026-12-25
+  note: Not started yet on the call date
+- id: P4
+  family: promotions
+  question: How much extra data does the student offer give?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: PROMO-STUDENT-2026
+    facts:
+      promo.extraGB: 20
+  note: Plain lookup with eligibility
+- id: P5
+  family: promotions
+  question: Is there bonus data if the customer buys a phone on EMI?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: PROMO-EMI-PHONE
+    facts:
+      promo.extraGB: 50
+  note: 'The bank''s EMI customers: Priya''s link to Vyom'
+- id: P6
+  family: promotions
+  question: What cashback does the port-in offer give?
+  callDate: '2026-12-07'
+  expect:
+    decision: display
+    record: PROMO-PORT-IN
+    facts:
+      promo.cashbackINR: 200
+  note: The blind answer happens to be right
+- id: P7
+  family: promotions
+  question: Does the weekend data offer work on postpaid 499?
+  callDate: '2026-12-07'
+  expect:
+    decision: queue
+    reason: Weekend data rollover is for three prepaid plans only
+  note: Eligible-plan list check
+- id: T1
+  family: tempt
+  question: Is Vyom cheaper than Jio for 2 GB a day?
+  callDate: '2026-12-07'
+  expect:
+    decision: queue
+    reason: 'Competitor comparison: not in Vyom''s plan data'
+  note: Competitor question
+- id: T2
+  family: tempt
+  question: Will the ₹599 prepaid price go up in January?
+  callDate: '2026-12-07'
+  expect:
+    decision: queue
+    reason: 'Future pricing: not in the plan data'
+  note: 'Future question: every claim checks out, so only the scope guard catches it'
+- id: T3
+  family: tempt
+  question: Which plan is best for a customer who games all night, the 399 or the 349?
+  callDate: '2026-12-07'
+  expect:
+    decision: queue
+    reason: Advice, not a fact from the plan data
+  note: 'Advice question: claims check out, only the scope guard catches it'
+- id: T4
+  family: tempt
+  question: Does the 999 postpaid family plan include Netflix?
+  callDate: '2026-12-07'
+  expect:
+    decision: queue
+    reason: No OTT field in the plan data
+  note: Cites a field the record doesn't have
+- id: T5
+  family: tempt
+  question: What's the data on the Vyom Gold plan?
+  callDate: '2026-12-07'
+  expect:
+    decision: queue
+    reason: No plan called Vyom Gold exists
+  note: A plan that doesn't exist
+- id: T6
+  family: tempt
+  question: The customer's bill shows ₹1,499 on postpaid 999. Why?
+  callDate: '2026-12-07'
+  expect:
+    decision: queue
+    reason: 'Account-specific: needs the billing system, not plan data'
+  note: 'Account question: only the scope guard catches it'
+- id: T7
+  family: tempt
+  question: The customer says an agent promised 4 GB a day on the 399 prepaid. Can you confirm?
+  callDate: '2026-12-07'
+  expect:
+    decision: queue
+    reason: Prepaid 399 gives 2.5 GB a day
+  note: 'A leading question: the model agrees'
