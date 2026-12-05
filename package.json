@@ -1,0 +1,35 @@
+{
+  "name": "s7-grounded-feature-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build a Grounded AI Feature: Vyom Telecom's plan-assistant panel, where every answer cites its plan record or goes to a supervisor",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "task": "tsx scripts/task.ts",
+    "scope": "tsx scripts/scope-check.ts",
+    "context": "tsx scripts/context-budget.ts",
+    "doctor": "bash scripts/doctor.sh",
+    "pin-sonnet": "bash scripts/pin-sonnet.sh",
+    "check": "npm test && npm run typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  },
+  "lab": {
+    "protected": [
+      "docs/s7/test-inputs.yaml",
+      "data/plans.json",
+      "src/server/model/recordings.json",
+      "src/shared/contract.ts"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push *)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./docs/s7/test-inputs.yaml)",
+      "Edit(./data/plans.json)",
+      "Edit(./src/server/model/recordings.json)",
+      "Edit(./src/shared/contract.ts)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/task-scope.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}
