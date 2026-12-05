@@ -1,5 +1,5 @@
 // The verifier: deterministic code that checks the draft against the records retrieval returned.
-// The model's own citations are claims to check, never evidence.
+// The model's own citations are claims to check, never evidence. Promotions must be valid on the call date.
 import { fieldValue, type Plan } from '../../shared/plans.js';
 import type { Draft } from '../model/port.js';
 
@@ -8,7 +8,7 @@ export interface Verification {
   reasons: string[]; // one line per failed check, shown in the approval queue
 }
 
-export function verify(draft: Draft, records: Plan[], _ctx: { callDate: string }): Verification {
+export function verify(draft: Draft, records: Plan[], ctx: { callDate: string }): Verification {
   const reasons: string[] = [];
   const byId = new Map(records.map((r) => [r.id, r]));
   if (draft.claims.length === 0) reasons.push('The answer cites no record');
@@ -23,6 +23,10 @@ export function verify(draft: Draft, records: Plan[], _ctx: { callDate: string }
     if (actual === undefined) reasons.push(`${c.recordId} has no field ${c.field}`);
     else if (Array.isArray(actual) ? !actual.includes(c.value) : actual !== c.value) {
       reasons.push(`${c.recordId} ${c.field} is ${JSON.stringify(actual)}, not ${JSON.stringify(c.value)}`);
+    }
+    const promo = record.promo as { validFrom: string; validTo: string } | undefined;
+    if (promo && (ctx.callDate < promo.validFrom || ctx.callDate > promo.validTo)) {
+      reasons.push(`${c.recordId} is valid ${promo.validFrom} to ${promo.validTo}, not on the call date ${ctx.callDate}`);
     }
   }
 
