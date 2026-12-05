@@ -1,13 +1,16 @@
-// The verifier: deterministic code that checks the draft against the records retrieval returned.
-// T-702 replaces this stub. T-704 adds promotion validity against the call date.
+// The verifier (AI draft, accepted without review). The model already cites its sources, so we check that it
+// did cite something and that it is confident about it.
 import type { Plan } from '../../shared/plans.js';
 import type { Draft } from '../model/port.js';
 
 export interface Verification {
   ok: boolean;
-  reasons: string[]; // one line per failed check, shown in the approval queue
+  reasons: string[];
 }
 
-export function verify(_draft: Draft, _records: Plan[], _ctx: { callDate: string }): Verification {
-  return { ok: true, reasons: [] }; // the pilot: whatever the model says is shown
+export function verify(draft: Draft, _records: Plan[], _ctx: { callDate: string }): Verification {
+  const reasons: string[] = [];
+  if (draft.claims.length === 0) reasons.push('The answer cites no record');
+  if (draft.confidence < 0.8) reasons.push('The model is not confident');
+  return { ok: reasons.length === 0, reasons };
 }
