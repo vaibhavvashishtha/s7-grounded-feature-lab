@@ -34,5 +34,6 @@ Start with [`LAB-S7.md`](LAB-S7.md). Instructors: [`docs/s7/instructor/demo-guid
 Branches: `s7/demo-0-start`, `s7/demo-1-generated`, `s7/demo-2-grounded`, `s7/demo-3-queue` (the demo),
 `s7/sample-ai-draft` (a verifier that trusts the model's citations, for the debrief), `s7/solution`
 (all tasks, tagged `capstone-seed-s7`).
+In a fresh clone they exist only under `origin/`, so type the prefix: `git switch -c mine origin/s7/solution`.
 
 Setup on the lab VM: [`docs/setup.md`](docs/setup.md).

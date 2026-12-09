@@ -153,3 +153,6 @@ Run your partner's `npm run validate`. Pick two shown answers and read each cite
 | `npm run dev`: port 3070 or 5173 in use | Stop the other `npm run dev` (Ctrl+C), or `PORT=3071 npm run dev` and change the proxy in `vite.config.ts` |
 | You changed `test-inputs.yaml` or `recordings.json` | `git checkout -- docs/s7/test-inputs.yaml src/server/model/recordings.json`. Those are the evidence |
 | `Model blocked by guardrail` | `npm run pin-sonnet`, then restart `claude` |
+| `No test files found` | You're in a subfolder. `cd ~/s7-grounded-feature-lab` and run `npm test` from the repo root; don't run `npx vitest` from `docs/` |
+| `tsx: not found` or `vite: not found` | `npm ci` in the repo root, then try again |
+| `fatal: invalid reference: s7/...` | The course branches are under `origin/` in your clone: type `origin/s7/solution`, not `s7/solution` |
