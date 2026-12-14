@@ -7,8 +7,26 @@ export async function askQuestion(question: string, callDate: string): Promise<A
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ question, callDate }),
   });
+  if (res.status === 404) {
+    throw new Error('The answer route is not built yet: POST /api/answer is task T-701. Run the demo, or switch to origin/s7/solution to see the finished panel.');
+  }
+  if (res.status === 502 || res.status === 503) {
+    throw new Error(`The answer API is not running (${res.status}). Stop and run npm run dev from the repo root; check curl localhost:3070/api/health.`);
+  }
   if (!res.ok) throw new Error(`Answer API returned ${res.status}`);
   return AnswerPayload.parse(await res.json());
+}
+
+/** The questions the scripted model has recorded answers for. Empty if the API can't be reached. */
+export async function fetchExamples(): Promise<string[]> {
+  try {
+    const res = await fetch('/api/examples');
+    if (!res.ok) return [];
+    const body: unknown = await res.json();
+    return Array.isArray(body) ? body.filter((q): q is string => typeof q === 'string') : [];
+  } catch {
+    return [];
+  }
 }
 
 export async function fetchQueue(): Promise<QueueItem[]> {

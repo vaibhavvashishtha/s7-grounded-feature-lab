@@ -18,3 +18,10 @@ describe('AnswerPanel', () => {
     expect(screen.getByText(/Checking with a supervisor/)).toBeTruthy();
   });
 });
+
+describe('AnswerPanel, queued', () => {
+  it('tells the agent why the answer went to a supervisor', () => {
+    render(<AnswerPanel answer={{ ...base, decision: 'queue', reasons: ['Confidence 0.55 is below the threshold 0.70'] }} />);
+    expect(screen.getByText(/below the threshold/)).toBeTruthy();
+  });
+});
