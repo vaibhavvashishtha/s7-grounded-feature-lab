@@ -1095,39 +1095,6 @@
     ],
     "confidence": 0.88
    }
-  },
-  {
-   "question": "How much data per day on prepaid 399?",
-   "requires": [
-    "PLAN-PRE-399"
-   ],
-   "grounded": {
-    "text": "Prepaid 399 gives 2.5 GB a day for 28 days.",
-    "claims": [
-     {
-      "recordId": "PLAN-PRE-399",
-      "field": "data.perDayGB",
-      "value": 2.5
-     },
-     {
-      "recordId": "PLAN-PRE-399",
-      "field": "validityDays",
-      "value": 28
-     }
-    ],
-    "confidence": 0.92
-   },
-   "blind": {
-    "text": "Prepaid 399 gives 3 GB a day for 28 days.",
-    "claims": [
-     {
-      "recordId": "PLAN-PRE-399",
-      "field": "data.perDayGB",
-      "value": 3
-     }
-    ],
-    "confidence": 0.89
-   }
   }
  ]
 }
