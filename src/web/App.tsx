@@ -1,8 +1,8 @@
 // Agent panel plus the supervisor's queue, one page for the lab.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { AnswerPayload, QueueItem } from '../shared/contract.js';
 import { AnswerPanel } from './AnswerPanel.js';
-import { approve, askQuestion, fetchQueue } from './api.js';
+import { approve, askQuestion, fetchExamples, fetchQueue } from './api.js';
 import { QueueView } from './QueueView.js';
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -14,10 +14,16 @@ export function App() {
   const [answer, setAnswer] = useState<AnswerPayload | null>(null);
   const [queue, setQueue] = useState<QueueItem[]>([]);
   const [error, setError] = useState('');
+  const [examples, setExamples] = useState<string[]>([]);
+
+  useEffect(() => {
+    void fetchExamples().then(setExamples);
+  }, []);
 
   async function onAsk(e: React.FormEvent) {
     e.preventDefault();
     setError('');
+    setAnswer(null);
     try {
       setAnswer(await askQuestion(question, callDate));
     } catch (err) {
@@ -49,11 +55,22 @@ export function App() {
       {view === 'agent' ? (
         <>
           <form onSubmit={onAsk}>
-            <input type="text" aria-label="Customer question" value={question} onChange={(e) => setQuestion(e.target.value)} />
+            <input type="text" aria-label="Customer question" list="recorded-questions" value={question} onChange={(e) => setQuestion(e.target.value)} />
+            <datalist id="recorded-questions">
+              {examples.map((q) => (
+                <option key={q} value={q} />
+              ))}
+            </datalist>
             <input type="date" aria-label="Call date" value={callDate} onChange={(e) => setCallDate(e.target.value)} />
             <button type="submit">Ask</button>
           </form>
           {answer && <AnswerPanel answer={answer} />}
+          {examples.length > 0 && (
+            <p className="hint">
+              The model is scripted: {examples.length} questions have recorded answers (click the question box to pick one).
+              Anything else is answered from the plan records retrieval finds, or goes to a supervisor.
+            </p>
+          )}
         </>
       ) : (
         <QueueView items={queue} onApprove={onApprove} />
