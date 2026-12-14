@@ -9,6 +9,13 @@ export function AnswerPanel({ answer }: { answer: AnswerPayload }) {
         <p>
           <strong>Checking with a supervisor.</strong> No answer is shown until someone checks it against the plan record.
         </p>
+        {answer.reasons.length > 0 && (
+          <ul aria-label="Why it went to a supervisor">
+            {answer.reasons.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        )}
       </section>
     );
   }
